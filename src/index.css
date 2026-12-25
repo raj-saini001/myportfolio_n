@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.145 0 0);
+  --color-muted-foreground: oklch(0.556 0 0);
+  --color-border: oklch(0.922 0 0);
+  --color-primary: oklch(0.205 0 0);
+}
+
+.dark {
+  --color-background: oklch(0.145 0 0);
+  --color-foreground: oklch(0.985 0 0);
+  --color-muted-foreground: oklch(0.708 0 0);
+  --color-border: oklch(0.269 0 0);
+  --color-primary: oklch(0.985 0 0);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #e7e7e7;
+  color: #0f0f0f;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.dark body {
+  background: #0c0c0c;
+  color: #f3f3f3;
+}
