@@ -1,5 +1,3 @@
-import type { RajClientMark, RajProject } from "@/data/raj"
-
 export function PlusMinus() {
   return (
     <svg
@@ -19,7 +17,7 @@ export function PlusMinus() {
   )
 }
 
-export function Arrow({ className }: { className?: string }) {
+export function Arrow({ className }) {
   return (
     <svg
       className={className}
@@ -91,8 +89,8 @@ export function LogoMark() {
   )
 }
 
-export function ClientMark({ mark }: { mark: RajClientMark["mark"] }) {
-  const common = { viewBox: "0 0 20 20", width: 20, height: 20, "aria-hidden": true as const }
+export function ClientMark({ mark }) {
+  const common = { viewBox: "0 0 20 20", width: 20, height: 20, "aria-hidden": true }
   switch (mark) {
     case "orbit":
       return (
@@ -105,7 +103,7 @@ export function ClientMark({ mark }: { mark: RajClientMark["mark"] }) {
       return (
         <svg {...common} fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round">
           <path d="M2 6.5c2.7-2.6 5.3-2.6 8 0s5.3-2.6 8 0" />
-          <path d="M2 13.5c2.7-2.6 5.3-2.6 8 0s5.3-2.6 8 0" />
+          <path d="M2 13.5c2.7-2.6 5.3-2.6 8 0s5.3 2.6 8 0" />
         </svg>
       )
     case "hash":
@@ -142,7 +140,7 @@ export function ClientMark({ mark }: { mark: RajClientMark["mark"] }) {
   }
 }
 
-export function DrawnPortrait({ uid, look }: { uid: string; look: { x: number; y: number } }) {
+export function DrawnPortrait({ uid, look }) {
   const bg = uid + "-pbg"
   const clip = uid + "-lens"
   return (
@@ -176,7 +174,7 @@ export function DrawnPortrait({ uid, look }: { uid: string; look: { x: number; y
           fill="#262626"
         />
         <path d="M42.5 34c6-12 29-12 36 0-7-4.8-24.5-5.6-36 0z" fill="#171717" />
-        {/* subtle stubble / smile */}
+        {/* subtle smile */}
         <path d="M51 69.5q9 4.5 18 0" fill="none" stroke="#5e5e5e" strokeWidth={1.3} strokeLinecap="round" />
         <path
           d="M42 63c2.4 12.2 9.5 19.5 18 20 8.5-.5 15.6-7.8 18-20"
@@ -233,39 +231,14 @@ export function DrawnPortrait({ uid, look }: { uid: string; look: { x: number; y
   )
 }
 
-const KEY_COLORS = [
-  "#ff6b6b",
-  "#ffd166",
-  "#06d6a0",
-  "#118ab2",
-  "#ef476f",
-  "#8338ec",
-  "#3a86ff",
-  "#fb5607",
-  "#ffbe0b",
-  "#2ec4b6",
-  "#e0e0e0",
-  "#ff006e",
-]
-
-export function ProjectArt({
-  preset,
-  accent,
-  uid,
-  label,
-}: {
-  preset: RajProject["art"]
-  accent: string
-  uid: string
-  label: string
-}) {
+export function ProjectArt({ preset, accent, uid }) {
   const g = uid + "-g"
   const box = {
     viewBox: "0 0 160 160",
     preserveAspectRatio: "xMidYMid slice",
     width: 160,
     height: 160,
-    "aria-hidden": true as const,
+    "aria-hidden": true,
   }
 
   switch (preset) {
@@ -279,16 +252,13 @@ export function ProjectArt({
             </linearGradient>
           </defs>
           <rect width="160" height="160" fill={"url(#" + g + ")"} />
-          {/* topographic grid */}
           <g stroke="#2f5c57" strokeOpacity=".15" strokeWidth="1">
             {Array.from({ length: 8 }, (_, i) => (
               <path key={i} d={"M0 " + (i * 22 + 8) + "h160M" + (i * 22 + 8) + " 0v160"} />
             ))}
           </g>
-          {/* roads */}
           <path d="M-8 118 Q64 98 168 38" fill="none" stroke="#fff" strokeWidth="6" strokeOpacity=".75" />
           <path d="M32 -8 Q68 82 126 168" fill="none" stroke="#fff" strokeWidth="4" strokeOpacity=".7" />
-          {/* land polygon */}
           <polygon
             points="44,54 106,42 122,92 86,118 42,102"
             fill={accent}
@@ -298,16 +268,13 @@ export function ProjectArt({
             strokeLinejoin="round"
           />
           <circle cx="84" cy="79" r="24" fill="none" stroke={accent} strokeWidth="1.2" strokeDasharray="3 3" />
-          {/* pin */}
           <path
             d="M84 58c-7 0-12 5.4-12 12 0 8.5 12 20 12 20s12-11.5 12-20c0-6.6-5-12-12-12z"
             fill="#141414"
           />
           <circle cx="84" cy="70" r="4.5" fill={accent} />
-          {/* leaflet zoom pill */}
           <rect x="12" y="12" width="16" height="30" rx="4" fill="#fff" fillOpacity=".92" />
           <path d="M17 20h6M20 17v6M17 34h6" stroke="#141414" strokeWidth="1.6" strokeLinecap="round" />
-          {/* subtle badge */}
           <rect x="12" y="130" width="60" height="18" rx="9" fill="#141414" />
           <circle cx="22" cy="139" r="3" fill="#2fd06f" />
           <text x="29" y="142" fontSize="7.2" fontWeight="700" fill="#fff" fontFamily="Inter,system-ui,sans-serif">
@@ -328,16 +295,12 @@ export function ProjectArt({
           <rect width="160" height="160" fill={"url(#" + g + ")"} />
           <circle cx="122" cy="36" r="18" fill="#f7eed9" />
           <circle cx="122" cy="36" r="24" fill="#f7eed9" opacity=".2" />
-          {/* sky lines */}
           <path d="M0 102h160v58H0z" fill="#eceae2" />
-          {/* resort facade */}
           <rect x="24" y="64" width="112" height="60" rx="3" fill="#faf8f3" />
           <rect x="18" y="56" width="124" height="10" rx="2" fill="#1c1c1c" />
-          {/* arches */}
           <path d="M40 124v-28a10 10 0 0 1 20 0v28z" fill="#1c1c1c" />
           <path d="M70 124v-32a10 10 0 0 1 20 0v32z" fill={accent} />
           <path d="M100 124v-28a10 10 0 0 1 20 0v28z" fill="#1c1c1c" />
-          {/* garden & water strip */}
           <rect x="0" y="124" width="160" height="12" fill="#4f8266" />
           <rect x="0" y="136" width="160" height="24" fill="#d7d5cc" />
           <rect x="34" y="140" width="92" height="12" rx="6" fill="#1c1c1c" />
@@ -360,15 +323,12 @@ export function ProjectArt({
       return (
         <svg {...box}>
           <rect width="160" height="160" fill="#1c1c1c" />
-          {/* back accent card */}
           <g transform="rotate(-8 80 80)">
             <rect x="22" y="34" width="112" height="82" rx="10" fill={accent} />
           </g>
-          {/* front dashboard card */}
           <rect x="26" y="36" width="108" height="88" rx="10" fill="#f7f7f7" />
           <rect x="36" y="48" width="38" height="6" rx="3" fill="#111" />
           <circle cx="118" cy="51" r="6" fill={accent} />
-          {/* mini stat boxes */}
           <rect x="36" y="62" width="42" height="24" rx="5" fill="#e9e9e9" />
           <rect x="82" y="62" width="42" height="24" rx="5" fill="#141414" />
           <rect x="42" y="69" width="18" height="4" rx="2" fill="#999" />
@@ -377,45 +337,10 @@ export function ProjectArt({
             ₹
           </text>
           <rect x="100" y="71" width="18" height="4" rx="2" fill="#fff" opacity=".8" />
-          {/* rows */}
           <rect x="36" y="94" width="88" height="8" rx="4" fill="#e9e9e9" />
           <circle cx="42" cy="98" r="2.2" fill="#2fd06f" />
           <rect x="36" y="106" width="72" height="8" rx="4" fill="#e9e9e9" />
           <circle cx="42" cy="110" r="2.2" fill={accent} />
-        </svg>
-      )
-
-    case "learncode":
-      return (
-        <svg {...box}>
-          <rect width="160" height="160" fill="#eceae3" />
-          <rect x="16" y="24" width="128" height="112" rx="12" fill="#141414" />
-          {/* window dots */}
-          <circle cx="29" cy="37" r="3" fill="#ff5f56" />
-          <circle cx="39" cy="37" r="3" fill="#ffbd2e" />
-          <circle cx="49" cy="37" r="3" fill="#27c93f" />
-          <rect x="102" y="34" width="28" height="6" rx="3" fill="#2c2c2c" />
-          {/* code bars */}
-          <rect x="28" y="54" width="38" height="5" rx="2.5" fill={accent} />
-          <rect x="70" y="54" width="44" height="5" rx="2.5" fill="#5b5b5b" />
-          <rect x="38" y="66" width="52" height="5" rx="2.5" fill="#f3f3f3" />
-          <rect x="94" y="66" width="22" height="5" rx="2.5" fill="#06d6a0" />
-          <rect x="38" y="78" width="28" height="5" rx="2.5" fill="#ffd166" />
-          <rect x="70" y="78" width="58" height="5" rx="2.5" fill="#4f4f4f" />
-          <rect x="28" y="90" width="22" height="5" rx="2.5" fill={accent} />
-          {/* big glyph badge */}
-          <rect x="28" y="106" width="104" height="20" rx="6" fill="#222" />
-          <text
-            x="38"
-            y="119.5"
-            fontSize="10"
-            fontWeight="700"
-            fill={accent}
-            fontFamily="ui-monospace,monospace"
-          >
-            &lt;/&gt; LEARN
-          </text>
-          <rect x="114" y="111" width="6" height="10" rx="1" fill="#fff" />
         </svg>
       )
 
@@ -438,6 +363,7 @@ export function ProjectArt({
       )
 
     case "kinetic":
+    default:
       return (
         <svg {...box}>
           <rect width="160" height="160" fill="#111" />
@@ -475,101 +401,6 @@ export function ProjectArt({
             letterSpacing="1.5"
           >
             CLONE
-          </text>
-        </svg>
-      )
-
-    case "billing":
-      return (
-        <svg {...box}>
-          <rect width="160" height="160" fill="#efede6" />
-          <g stroke="#111" strokeOpacity=".06">
-            {Array.from({ length: 8 }, (_, i) => (
-              <path key={i} d={"M0 " + (i * 20 + 10) + "h160M" + (i * 20 + 10) + " 0v160"} />
-            ))}
-          </g>
-          {/* receipt paper */}
-          <path
-            d="M36 18h88v122l-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5z"
-            fill="#fff"
-          />
-          <rect x="48" y="32" width="38" height="6" rx="3" fill="#111" />
-          <rect x="92" y="30" width="22" height="10" rx="5" fill={accent} />
-          <path d="M48 48h64" stroke="#e4e4e4" strokeWidth="1.5" strokeDasharray="3 2" />
-          <rect x="48" y="58" width="34" height="4" rx="2" fill="#bdbdbd" />
-          <rect x="94" y="58" width="18" height="4" rx="2" fill="#111" />
-          <rect x="48" y="70" width="40" height="4" rx="2" fill="#bdbdbd" />
-          <rect x="94" y="70" width="18" height="4" rx="2" fill="#111" />
-          <rect x="48" y="82" width="28" height="4" rx="2" fill="#bdbdbd" />
-          <rect x="94" y="82" width="18" height="4" rx="2" fill="#111" />
-          <path d="M48 96h64" stroke="#e4e4e4" strokeWidth="1.5" />
-          <text x="48" y="114" fontSize="11" fontWeight="800" fill="#111" fontFamily="Inter,system-ui,sans-serif">
-            GST
-          </text>
-          <text
-            x="112"
-            y="114"
-            textAnchor="end"
-            fontSize="11"
-            fontWeight="800"
-            fill="#111"
-            fontFamily="Inter,system-ui,sans-serif"
-          >
-            +18%
-          </text>
-          <rect x="48" y="122" width="64" height="8" rx="4" fill={accent} />
-        </svg>
-      )
-
-    case "calc":
-    default:
-      return (
-        <svg {...box}>
-          <rect width="160" height="160" fill={accent} />
-          <circle cx="24" cy="138" r="44" fill="#fff" opacity=".2" />
-          <rect x="38" y="16" width="84" height="128" rx="18" fill="#111" />
-          <rect x="48" y="28" width="64" height="30" rx="8" fill="#232323" />
-          <text
-            x="104"
-            y="50"
-            textAnchor="end"
-            fontSize="18"
-            fontWeight="700"
-            fill="#fff"
-            fontFamily="Inter,system-ui,sans-serif"
-          >
-            42
-          </text>
-          {Array.from({ length: 12 }, (_, i) => {
-            const c = i % 3
-            const r = Math.floor(i / 3)
-            const isEq = i === 11
-            return (
-              <rect
-                key={i}
-                x={48 + c * 22}
-                y={66 + r * 17}
-                width="18"
-                height="13"
-                rx="4"
-                fill={isEq ? accent : KEY_COLORS[(i + 2) % KEY_COLORS.length]}
-                fillOpacity={isEq ? 1 : 0.24}
-              />
-            )
-          })}
-          <text
-            x="101"
-            y="129.5"
-            textAnchor="middle"
-            fontSize="10"
-            fontWeight="800"
-            fill="#111"
-            fontFamily="Inter,system-ui,sans-serif"
-          >
-            =
-          </text>
-          <text x="80" y="156" textAnchor="middle" fontSize="6" fill="transparent">
-            {label}
           </text>
         </svg>
       )

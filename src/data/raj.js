@@ -1,122 +1,4 @@
-export type SkillGroup = "Languages" | "Frontend" | "Backend" | "Databases" | "Tools" | "Core"
-
-export interface ProjectPackage {
-  name: string
-  price: string
-}
-
-export interface RajProject {
-  id: string
-  title: string
-  category: string
-  description: {
-    EN: string
-    HI: string
-  }
-  art: "gis" | "resort" | "erp" | "learncode" | "kanban" | "kinetic" | "calc" | "billing"
-  image?: string
-  year?: string
-  role: string
-  client?: string
-  focus?: string
-  status?: {
-    EN: string
-    HI: string
-  }
-  features?: string[]
-  packages?: ProjectPackage[]
-  tags: string[]
-  liveUrl?: string
-  repoUrl?: string
-}
-
-export interface RajExperience {
-  years: string
-  role: string
-  org: string
-  details: string[]
-}
-
-export interface RajEducation {
-  years: string
-  degree: string
-  detail: string
-  school: string
-  status?: string
-}
-
-export interface RajAchievement {
-  period: string
-  title: string
-  org: string
-  badge: string
-  points: string[]
-  note?: string
-}
-
-export interface RajCertification {
-  year: string
-  title: string
-  org: string
-  url?: string
-  image?: string
-}
-
-export interface RajClientMark {
-  name: string
-  mark: "orbit" | "wave" | "hash" | "stack" | "spark" | "half"
-}
-
-export interface RajSocial {
-  label: string
-  href: string
-  handle: string
-}
-
-export interface RajPortfolioData {
-  name: string
-  title: string
-  handle: string
-  location: string
-  locationShort: string
-  timeZone: string
-  /** Optional: paste your real email address here to enable copy-email & mailto CTA. */
-  email: string
-  /** Optional: paste your phone number here (displayed in Contact card when set). */
-  phone: string
-  /** Optional: paste your profile photo URL or path in /public (e.g. "/profile.jpg"). */
-  portrait: string
-  /** Optional: paste your resume PDF URL or path in /public (e.g. "/Raj_Saini_Resume.pdf"). */
-  resumeUrl: string
-  portfolioUrl: string
-  githubUrl: string
-  linkedInUrl: string
-  availability: {
-    EN: string
-    HI: string
-  }
-  careerObjective: {
-    EN: string
-    HI: string
-  }
-  languages: Array<{
-    code: "EN" | "HI"
-    lang: string
-    bio: string
-    aboutBullets: string[]
-  }>
-  skills: Record<SkillGroup, string[]>
-  interests: string[]
-  experience: RajExperience[]
-  education: RajEducation[]
-  achievements: RajAchievement[]
-  certifications: RajCertification[]
-  projects: RajProject[]
-  marquee: RajClientMark[]
-  socials: RajSocial[]
-}
-
-export const RAJ_DATA: RajPortfolioData = {
+export const RAJ_DATA = {
   name: "Raj Saini",
   title: "Web Developer",
   handle: "@raj-saini001",
@@ -280,6 +162,9 @@ export const RAJ_DATA: RajPortfolioData = {
   ],
 
   certifications: [
+    { year: "Dec 2026", title: "Artificial Intelligence Primer Certification", org: "Infosys" },
+    { year: "Dec 2026", title: "Prompt Engineering", org: "Infosys" },
+    { year: "Dec 2026", title: "Principles of Generative AI Certification", org: "Infosys" },
     { year: "2026", title: "Networking Basics", org: "Cisco" },
     { year: "2025", title: "Introduction to Generative AI", org: "Coursera" },
     { year: "2025", title: "Java OOPJ", org: "ThriveUP × MU" },
@@ -356,22 +241,6 @@ export const RAJ_DATA: RajPortfolioData = {
       tags: ["React", "Supabase", "RBAC", "Full Stack"],
     },
     {
-      id: "learn-code",
-      title: "Learn Code Platform",
-      category: "Web Dev · Learning",
-      art: "learncode",
-      role: "Web Developer",
-      status: {
-        EN: "Feature details & live link pending confirmation",
-        HI: "फीचर विवरण और लाइव लिंक अपडेट होने बाकी हैं",
-      },
-      description: {
-        EN: "Web-based coding and learning platform focused on delivering a structured, interactive digital learning experience.",
-        HI: "संरचित और इंटरैक्टिव डिजिटल लर्निंग अनुभव प्रदान करने के लिए बनाया गया वेब-आधारित कोडिंग लर्निंग प्लेटफॉर्म।",
-      },
-      tags: ["Next.js", "React", "JavaScript", "Tailwind CSS"],
-    },
-    {
       id: "employee-ms",
       title: "Employee Management System",
       category: "Web Dev · Management",
@@ -403,39 +272,6 @@ export const RAJ_DATA: RajPortfolioData = {
         "Visual design implementation & smooth frontend UI",
       ],
       tags: ["HTML", "CSS", "JavaScript", "GSAP"],
-    },
-    {
-      id: "billing-app",
-      title: "Billing Management App",
-      category: "Web Dev",
-      art: "billing",
-      role: "Web Developer",
-      description: {
-        EN: "Fast billing utility handling customer details, product quantities, automatic GST calculation and Enter-key navigation.",
-        HI: "कस्टमर विवरण, प्रोडक्ट क्वांटिटी, GST कैलकुलेशन और कीबोर्ड Enter शॉर्टकट वाली तेज़ बिलिंग ऐप।",
-      },
-      features: [
-        "Customer, product & quantity management",
-        "Automatic GST & bill total calculation",
-        "Keyboard-based Enter workflow for rapid entry",
-      ],
-      tags: ["JavaScript", "Web Development", "GST"],
-    },
-    {
-      id: "calculator",
-      title: "Calculator Application",
-      category: "Frontend",
-      art: "calc",
-      role: "Frontend Developer",
-      description: {
-        EN: "Clean web-based calculator built for accurate everyday arithmetic with a crisp, tactile button interface.",
-        HI: "बेसिक मैथमैटिकल ऑपरेशंस के लिए साफ़ और इंटरैक्टिव वेब कैलकुलेटर।",
-      },
-      features: [
-        "Responsive calculator button layout",
-        "Core mathematical operations & instant evaluation",
-      ],
-      tags: ["HTML", "CSS", "JavaScript"],
     },
   ],
 

@@ -1,49 +1,9 @@
 // Pocket Portfolio adapted for Raj Saini.
 // Layout, aesthetic & micro-interactions inspired by Pocket Portfolio by Kedhareswer Naidu (MIT License).
 import * as React from "react"
-import type { RajPortfolioData, RajProject, SkillGroup } from "@/data/raj"
 import { Arrow, ClientMark, DrawnPortrait, LogoMark, MoonIcon, PlusMinus, ProjectArt, SunIcon } from "./artwork"
 
-type SectionId = "info" | "work" | "contact"
-type LangCode = "EN" | "HI"
-
-interface Labels {
-  info: string
-  work: string
-  contact: string
-  skills: string
-  allSkills: string
-  experience: string
-  education: string
-  achievements: string
-  certifications: string
-  interests: string
-  objective: string
-  showAll: string
-  showLess: string
-  copy: string
-  copied: string
-  copyPortfolio: string
-  hello: string
-  liveDemo: string
-  sourceCode: string
-  year: string
-  role: string
-  category: string
-  client: string
-  features: string
-  packages: string
-  sendTitle: string
-  namePh: string
-  emailPh: string
-  msgPh: string
-  sendBtn: string
-  sentMsg: string
-  resume: string
-  toggleTheme: string
-}
-
-const LABELS: Record<LangCode, Labels> = {
+const LABELS = {
   EN: {
     info: "Info",
     work: "Work",
@@ -54,14 +14,12 @@ const LABELS: Record<LangCode, Labels> = {
     education: "Education",
     achievements: "Achievements",
     certifications: "Certifications",
-    interests: "Interests",
     objective: "Career objective",
     showAll: "All projects",
     showLess: "Show less",
     copy: "Copy email",
     copied: "Copied",
     copyPortfolio: "Copy link",
-    hello: "Say hello",
     liveDemo: "Live site",
     sourceCode: "GitHub",
     year: "Year",
@@ -89,14 +47,12 @@ const LABELS: Record<LangCode, Labels> = {
     education: "शिक्षा",
     achievements: "उपलब्धियाँ",
     certifications: "प्रमाणपत्र",
-    interests: "रुचियाँ",
     objective: "करियर उद्देश्य",
     showAll: "सभी प्रोजेक्ट्स",
     showLess: "कम दिखाएँ",
     copy: "ईमेल कॉपी करें",
     copied: "कॉपी हुआ",
     copyPortfolio: "लिंक कॉपी",
-    hello: "संपर्क करें",
     liveDemo: "लाइव साइट",
     sourceCode: "GitHub",
     year: "वर्ष",
@@ -116,14 +72,14 @@ const LABELS: Record<LangCode, Labels> = {
   },
 }
 
-function formatClock(date: Date, timeZone: string, hour12: boolean): string {
-  const opts: Intl.DateTimeFormatOptions = {
+function formatClock(date, timeZone, hour12) {
+  const opts = {
     hour: "2-digit",
     minute: "2-digit",
     second: "2-digit",
     hour12,
   }
-  let out: string
+  let out
   try {
     out = new Intl.DateTimeFormat("en-GB", { ...opts, timeZone }).format(date)
   } catch {
@@ -132,8 +88,8 @@ function formatClock(date: Date, timeZone: string, hour12: boolean): string {
   return out.replace(/\s?(am|pm)$/i, (m) => " " + m.trim().toUpperCase())
 }
 
-function toggleSection(open: SectionId[], id: SectionId): SectionId[] {
-  const order: SectionId[] = ["info", "work", "contact"]
+function toggleSection(open, id) {
+  const order = ["info", "work", "contact"]
   const next = open.includes(id) ? open.filter((s) => s !== id) : [...open, id]
   return order.filter((s) => next.includes(s))
 }
@@ -270,7 +226,6 @@ const PPF_CSS = `
 .ppf-pkg{background:var(--ppf-card);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:2px}
 .ppf-pkg small{font-size:10px;color:var(--ppf-soft)}
 .ppf-pkg strong{font-size:12.5px;font-weight:700;color:var(--ppf-ink)}
-.ppf-status-note{font-size:11px;color:var(--ppf-soft);background:var(--ppf-card);border-radius:10px;padding:6px 9px;margin:8px 0}
 .ppf-detail-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
 .ppf-cta{display:inline-flex;align-items:center;gap:6px;font-size:12px;height:30px;padding:0 12px;border-radius:999px;background:var(--ppf-ink);color:var(--ppf-card);transition:background-color .25s,color .25s;font-weight:500}
 .ppf-cta:hover{background:var(--ppf-accent);color:var(--ppf-accent-ink)}
@@ -340,9 +295,9 @@ const PPF_CSS = `
 }
 `
 
-function useInert(ref: React.RefObject<HTMLDivElement | null>, inert: boolean) {
+function useInert(ref, inert) {
   React.useEffect(() => {
-    const el = ref.current as (HTMLDivElement & { inert?: boolean }) | null
+    const el = ref.current
     if (!el) return
     el.inert = inert
     if (inert) el.setAttribute("aria-hidden", "true")
@@ -350,8 +305,8 @@ function useInert(ref: React.RefObject<HTMLDivElement | null>, inert: boolean) {
   }, [ref, inert])
 }
 
-function Fold({ open, id, children }: { open: boolean; id?: string; children: React.ReactNode }) {
-  const ref = React.useRef<HTMLDivElement | null>(null)
+function Fold({ open, id, children }) {
+  const ref = React.useRef(null)
   useInert(ref, !open)
   return (
     <div className={"ppf-fold" + (open ? " is-open" : "")} id={id}>
@@ -360,15 +315,7 @@ function Fold({ open, id, children }: { open: boolean; id?: string; children: Re
   )
 }
 
-function Cover({
-  project,
-  accent,
-  uid,
-}: {
-  project: RajProject
-  accent: string
-  uid: string
-}) {
+function Cover({ project, accent, uid }) {
   if (project.image) {
     return (
       <img
@@ -381,14 +328,7 @@ function Cover({
       />
     )
   }
-  return <ProjectArt preset={project.art} accent={accent} uid={uid} label={project.title} />
-}
-
-export interface PocketPortfolioProps {
-  data: RajPortfolioData
-  accent?: string
-  accentForeground?: string
-  collapsedProjects?: number
+  return <ProjectArt preset={project.art} accent={accent} uid={uid} />
 }
 
 export default function PocketPortfolio({
@@ -396,16 +336,16 @@ export default function PocketPortfolio({
   accent = "#f65ee3",
   accentForeground = "#0f0f0f",
   collapsedProjects = 3,
-}: PocketPortfolioProps) {
+}) {
   const uid = "ppf" + React.useId().replace(/[^a-zA-Z0-9]/g, "")
-  const [code, setCode] = React.useState<LangCode>("EN")
-  const [theme, setTheme] = React.useState<"light" | "dark">("light")
-  const [open, setOpen] = React.useState<SectionId[]>(["info"])
-  const [openProject, setOpenProject] = React.useState<number | null>(null)
-  const [openXp, setOpenXp] = React.useState<number | null>(null)
-  const [openAcc, setOpenAcc] = React.useState<"edu" | "ach" | "cert" | null>(null)
-  const [skillFilter, setSkillFilter] = React.useState<"All" | SkillGroup>("All")
-  const [now, setNow] = React.useState<Date | null>(null)
+  const [code, setCode] = React.useState("EN")
+  const [theme, setTheme] = React.useState("light")
+  const [open, setOpen] = React.useState(["info"])
+  const [openProject, setOpenProject] = React.useState(null)
+  const [openXp, setOpenXp] = React.useState(null)
+  const [openAcc, setOpenAcc] = React.useState(null)
+  const [skillFilter, setSkillFilter] = React.useState("All")
+  const [now, setNow] = React.useState(null)
   const [hour12, setHour12] = React.useState(false)
   const [copied, setCopied] = React.useState(false)
   const [look, setLook] = React.useState({ x: 0, y: 0 })
@@ -416,22 +356,20 @@ export default function PocketPortfolio({
   const [formMsg, setFormMsg] = React.useState("")
   const [formDone, setFormDone] = React.useState(false)
 
-  const infoRef = React.useRef<HTMLElement | null>(null)
-  const workRef = React.useRef<HTMLElement | null>(null)
-  const contactRef = React.useRef<HTMLElement | null>(null)
-  const portraitRef = React.useRef<HTMLDivElement | null>(null)
+  const infoRef = React.useRef(null)
+  const workRef = React.useRef(null)
+  const contactRef = React.useRef(null)
+  const portraitRef = React.useRef(null)
 
   const lang = data.languages.find((l) => l.code === code) ?? data.languages[0]
   const t = LABELS[code]
 
-  // Sync .dark class on documentElement for body background consistency
   React.useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark")
   }, [theme])
 
-  // Live IST clock
   React.useEffect(() => {
-    let timer: ReturnType<typeof setTimeout>
+    let timer
     const tick = () => {
       const d = new Date()
       setNow(d)
@@ -441,11 +379,10 @@ export default function PocketPortfolio({
     return () => clearTimeout(timer)
   }, [])
 
-  // Pointer-tracking eyes for the drawn portrait
   React.useEffect(() => {
     if (data.portrait) return
     let raf = 0
-    const onMove = (e: PointerEvent) => {
+    const onMove = (e) => {
       cancelAnimationFrame(raf)
       raf = requestAnimationFrame(() => {
         const r = portraitRef.current?.getBoundingClientRect()
@@ -464,10 +401,9 @@ export default function PocketPortfolio({
     }
   }, [data.portrait])
 
-  // Escape closes an expanded project
   React.useEffect(() => {
     if (openProject == null) return
-    const onKey = (e: KeyboardEvent) => {
+    const onKey = (e) => {
       if (e.key === "Escape") setOpenProject(null)
     }
     window.addEventListener("keydown", onKey)
@@ -480,13 +416,13 @@ export default function PocketPortfolio({
     return () => clearTimeout(id)
   }, [copied])
 
-  const refs: Record<SectionId, React.RefObject<HTMLElement | null>> = {
+  const refs = {
     info: infoRef,
     work: workRef,
     contact: contactRef,
   }
 
-  const onPill = (id: SectionId) => {
+  const onPill = (id) => {
     const opening = !open.includes(id)
     setOpen((prev) => toggleSection(prev, id))
     if (id === "work" && !opening) {
@@ -500,7 +436,7 @@ export default function PocketPortfolio({
     }
   }
 
-  const copyText = (text: string, e?: React.MouseEvent) => {
+  const copyText = (text, e) => {
     if (!navigator.clipboard) return
     if (e) e.preventDefault()
     navigator.clipboard.writeText(text).then(
@@ -509,7 +445,7 @@ export default function PocketPortfolio({
     )
   }
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const handleFormSubmit = (e) => {
     e.preventDefault()
     if (!formName.trim() || !formMsg.trim()) return
     if (data.email) {
@@ -525,7 +461,7 @@ export default function PocketPortfolio({
   const workOpen = open.includes("work")
   const shownProjects = workOpen ? data.projects : data.projects.slice(0, collapsedProjects)
   const words = lang.bio.split(/\s+/).filter(Boolean)
-  const skillKeys = Object.keys(data.skills) as SkillGroup[]
+  const skillKeys = Object.keys(data.skills)
   const shownSkills =
     skillFilter === "All"
       ? skillKeys.flatMap((k) => data.skills[k]).slice(0, 14)
@@ -544,9 +480,9 @@ export default function PocketPortfolio({
     "--ppf-accent": accent,
     "--ppf-accent-ink": accentForeground,
     "--ppf-mq": "28s",
-  } as React.CSSProperties
+  }
 
-  const sections: SectionId[] = ["info", "work", "contact"]
+  const sections = ["info", "work", "contact"]
 
   return (
     <div className="ppf-root" data-theme={theme} style={rootStyle}>
@@ -559,7 +495,7 @@ export default function PocketPortfolio({
         {/* LEFT COLUMN */}
         <div className="ppf-col ppf-col-a">
           {/* Sticky pill nav */}
-          <nav className="ppf-card ppf-nav" aria-label="Sections" style={{ "--i": 0 } as React.CSSProperties}>
+          <nav className="ppf-card ppf-nav" aria-label="Sections" style={{ "--i": 0 }}>
             <button
               type="button"
               aria-label={"Back to top — " + data.name}
@@ -585,12 +521,7 @@ export default function PocketPortfolio({
           </nav>
 
           {/* Info card */}
-          <section
-            ref={infoRef}
-            className="ppf-card ppf-info"
-            aria-label={t.info}
-            style={{ "--i": 1 } as React.CSSProperties}
-          >
+          <section ref={infoRef} className="ppf-card ppf-info" aria-label={t.info} style={{ "--i": 1 }}>
             <div className="ppf-top">
               <div className="ppf-portrait" ref={portraitRef}>
                 {data.portrait ? (
@@ -650,7 +581,7 @@ export default function PocketPortfolio({
               <p className="ppf-bio" lang={lang.lang} key={lang.code}>
                 {words.map((w, i) => (
                   <React.Fragment key={i}>
-                    <span style={{ "--w": i } as React.CSSProperties}>{w}</span>{" "}
+                    <span style={{ "--w": i }}>{w}</span>{" "}
                   </React.Fragment>
                 ))}
               </p>
@@ -726,7 +657,6 @@ export default function PocketPortfolio({
 
                 {/* Compact expandable Education, Achievements, Certifications */}
                 <div className="ppf-acc-list">
-                  {/* Education */}
                   <div className="ppf-acc">
                     <button
                       type="button"
@@ -760,7 +690,6 @@ export default function PocketPortfolio({
                     </Fold>
                   </div>
 
-                  {/* Achievements */}
                   <div className="ppf-acc">
                     <button
                       type="button"
@@ -797,7 +726,6 @@ export default function PocketPortfolio({
                     </Fold>
                   </div>
 
-                  {/* Certifications */}
                   <div className="ppf-acc">
                     <button
                       type="button"
@@ -831,7 +759,7 @@ export default function PocketPortfolio({
           </section>
 
           {/* Marquee strip */}
-          <div className="ppf-card ppf-clients" style={{ "--i": 2 } as React.CSSProperties}>
+          <div className="ppf-card ppf-clients" style={{ "--i": 2 }}>
             <ul className="ppf-sr">
               {data.marquee.map((m) => (
                 <li key={m.name}>{m.name}</li>
@@ -851,13 +779,7 @@ export default function PocketPortfolio({
         {/* RIGHT COLUMN */}
         <div className="ppf-col ppf-col-b">
           {/* Work card */}
-          <section
-            ref={workRef}
-            className="ppf-card ppf-work"
-            aria-label={t.work}
-            id={uid + "-work"}
-            style={{ "--i": 3 } as React.CSSProperties}
-          >
+          <section ref={workRef} className="ppf-card ppf-work" aria-label={t.work} id={uid + "-work"} style={{ "--i": 3 }}>
             <ul className="ppf-list">
               {shownProjects.map((p, i) => {
                 const isOpen = openProject === i
@@ -901,8 +823,6 @@ export default function PocketPortfolio({
                             <dd>{p.client ?? p.year ?? p.category}</dd>
                           </div>
                         </dl>
-
-                        {p.status ? <p className="ppf-status-note">{p.status[code]}</p> : null}
 
                         {p.features?.length ? (
                           <div className="ppf-feat-block">
@@ -976,12 +896,7 @@ export default function PocketPortfolio({
           </section>
 
           {/* Contact card */}
-          <section
-            ref={contactRef}
-            className="ppf-card ppf-contact"
-            aria-label={t.contact}
-            style={{ "--i": 4 } as React.CSSProperties}
-          >
+          <section ref={contactRef} className="ppf-card ppf-contact" aria-label={t.contact} style={{ "--i": 4 }}>
             <div className="ppf-avail">
               <span className="ppf-dot" aria-hidden="true" />
               <span>{data.availability[code]}</span>
@@ -1005,7 +920,6 @@ export default function PocketPortfolio({
                   ))}
                 </ul>
 
-                {/* Frontend-only contact form */}
                 <form className="ppf-form" onSubmit={handleFormSubmit}>
                   <span className="ppf-h">{t.sendTitle}</span>
                   <input
@@ -1048,12 +962,7 @@ export default function PocketPortfolio({
                       <Arrow />
                     </button>
                     {data.resumeUrl ? (
-                      <a
-                        className="ppf-ghost"
-                        href={data.resumeUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
+                      <a className="ppf-ghost" href={data.resumeUrl} target="_blank" rel="noreferrer">
                         {t.resume}
                       </a>
                     ) : null}
