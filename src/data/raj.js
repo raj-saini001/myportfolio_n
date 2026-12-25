@@ -6,11 +6,10 @@ export const RAJ_DATA = {
   locationShort: "Pipliya Mandi, MP · IN",
   timeZone: "Asia/Kolkata",
 
-  // TODO: Replace with your real contact assets when ready
-  email: "",
-  phone: "",
-  portrait: "",
-  resumeUrl: "",
+  email: "rajsaini9727@gmail.com",
+  phone: "+91 7974119727",
+  portrait: "/profile.jpg",
+  resumeUrl: "/Raj_Saini_Resume.pdf",
 
   portfolioUrl: "https://raj-saini-devfolio.vercel.app/",
   githubUrl: "https://github.com/raj-saini001",
@@ -52,11 +51,11 @@ export const RAJ_DATA = {
   ],
 
   skills: {
-    Languages: ["C", "Python", "JavaScript", "TypeScript"],
+    Languages: ["C", "Python", "JavaScript",],
     Frontend: ["HTML5", "CSS3", "React.js", "Next.js", "Tailwind CSS", "Vite", "GSAP", "Responsive UI"],
     Backend: ["Node.js", "Express.js", "REST APIs", "Supabase"],
     Databases: ["MySQL", "MongoDB"],
-    Tools: ["Git", "GitHub", "VS Code", "Postman", "Vercel", "Antigravity IDE", "Leaflet", "jsPDF"],
+    Tools: ["Git", "GitHub", "VS Code", "Postman", "Vercel", "Antigravity IDE"],
     Core: ["OOP", "DSA", "API Integration", "Debugging", "Problem Solving"],
   },
 
@@ -192,6 +191,7 @@ export const RAJ_DATA = {
         "Dynamic risk indicators & jsPDF legal report generation",
       ],
       tags: ["React", "TypeScript", "Python", "AI/ML", "Leaflet", "jsPDF"],
+      repoUrl: "https://github.com/raj-saini001?tab=repositories",
     },
     {
       id: "vijay-shree-web",
@@ -218,6 +218,7 @@ export const RAJ_DATA = {
         { name: "Premium Package", price: "₹31,000" },
       ],
       tags: ["React", "JavaScript", "CSS", "Responsive Design"],
+      repoUrl: "https://github.com/raj-saini001/VijayShree_resort",
     },
     {
       id: "resort-erp",
@@ -239,6 +240,7 @@ export const RAJ_DATA = {
         "Custom Invoice ID configuration",
       ],
       tags: ["React", "Supabase", "RBAC", "Full Stack"],
+      repoUrl: "https://github.com/raj-saini001/hotel-management-erp",
     },
     {
       id: "employee-ms",
@@ -256,6 +258,7 @@ export const RAJ_DATA = {
         "Clean, responsive task management interface",
       ],
       tags: ["React", "Vite", "Tailwind CSS"],
+      repoUrl: "https://github.com/raj-saini001/EMS",
     },
     {
       id: "cyberfiction",
@@ -272,6 +275,7 @@ export const RAJ_DATA = {
         "Visual design implementation & smooth frontend UI",
       ],
       tags: ["HTML", "CSS", "JavaScript", "GSAP"],
+      repoUrl: "https://github.com/raj-saini001/CYBERFICTION_CLONE",
     },
   ],
 

@@ -21,7 +21,7 @@ const LABELS = {
     copied: "Copied",
     copyPortfolio: "Copy link",
     liveDemo: "Live site",
-    sourceCode: "GitHub",
+    sourceCode: "View project",
     year: "Year",
     role: "Role",
     category: "Category",
@@ -54,7 +54,7 @@ const LABELS = {
     copied: "कॉपी हुआ",
     copyPortfolio: "लिंक कॉपी",
     liveDemo: "लाइव साइट",
-    sourceCode: "GitHub",
+    sourceCode: "प्रोजेक्ट देखें",
     year: "वर्ष",
     role: "भूमिका",
     category: "श्रेणी",
@@ -130,7 +130,10 @@ const PPF_CSS = `
 .ppf-info{order:2;scroll-margin-top:64px}
 .ppf-top{display:flex;gap:12px;align-items:flex-start}
 .ppf-portrait{width:120px;height:120px;flex:none;border-radius:12px;overflow:hidden;background:var(--ppf-inner);position:relative}
-.ppf-portrait img{width:120px;height:120px;object-fit:cover;filter:grayscale(1)}
+.ppf-portrait img{width:120px;height:120px;object-fit:cover;filter:grayscale(1);transform:scale(1.12)}
+.ppf-resume-mini{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-size:11px;font-weight:500;padding:4px 9px;border-radius:999px;background:var(--ppf-ink);color:var(--ppf-card);transition:background-color .2s,color .2s}
+.ppf-resume-mini:hover{background:var(--ppf-accent);color:var(--ppf-accent-ink)}
+.ppf-resume-mini svg{width:11px;height:11px}
 .ppf-meta{flex:1;display:flex;justify-content:space-between;align-items:flex-start;font-size:12px;min-width:0;gap:6px}
 .ppf-meta-left{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .ppf-controls{display:flex;align-items:center;gap:8px}
@@ -140,7 +143,7 @@ const PPF_CSS = `
 .ppf-lang[aria-pressed="true"]{color:var(--ppf-ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .ppf-theme-btn{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:var(--ppf-inner);color:var(--ppf-soft);transition:background-color .2s,color .2s}
 .ppf-theme-btn:hover{background:var(--ppf-accent);color:var(--ppf-accent-ink)}
-.ppf-id-head{display:flex;flex-direction:column;gap:2px;margin-top:6px}
+.ppf-id-head{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:6px}
 .ppf-name{font-size:13px;font-weight:600;letter-spacing:-.02em;color:var(--ppf-ink)}
 .ppf-role{font-size:11px;color:var(--ppf-soft)}
 .ppf-clock{font-variant-numeric:tabular-nums;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none}
@@ -559,6 +562,17 @@ export default function PocketPortfolio({
                   <div className="ppf-id-head">
                     <span className="ppf-name">{data.name}</span>
                     <span className="ppf-role">{data.title}</span>
+                    {data.resumeUrl ? (
+                      <a
+                        className="ppf-resume-mini"
+                        href={data.resumeUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {t.resume}
+                        <Arrow />
+                      </a>
+                    ) : null}
                   </div>
                 </div>
                 <button
@@ -863,14 +877,14 @@ export default function PocketPortfolio({
                           </div>
                           <div style={{ display: "flex", gap: 6 }}>
                             {p.repoUrl ? (
-                              <a className="ppf-ghost" href={p.repoUrl} target="_blank" rel="noreferrer">
+                              <a className="ppf-cta" href={p.repoUrl} target="_blank" rel="noreferrer">
                                 {t.sourceCode}
+                                <Arrow />
                               </a>
                             ) : null}
                             {p.liveUrl ? (
-                              <a className="ppf-cta" href={p.liveUrl} target="_blank" rel="noreferrer">
+                              <a className="ppf-ghost" href={p.liveUrl} target="_blank" rel="noreferrer">
                                 {t.liveDemo}
-                                <Arrow />
                               </a>
                             ) : null}
                           </div>
